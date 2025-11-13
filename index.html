@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindAR - Múltiples Targets y Escenas</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <a-scene 
+    mindar-image="imageTargetSrc: ./targets-6.mind; filterMinCF: 0.001; filterBeta: 0.01; warmupTolerance: 5; missTolerance: 10"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false"
+    renderer="colorManagement: true">
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <!-- ============== TARGET 0 - Escenas Originales ============== -->
+    <a-entity mindar-image-target="targetIndex: 0">
+      <!-- Escenario 1 Original -->
+      <a-entity 
+        id="escenario1"
+        gltf-model="escena1/escenario01.gltf" 
+        scale="1 1 1"  
+        position="0 0 0" 
+        rotation="0 0 0"
+        visible="true">
+      </a-entity>
+
+      <!-- Escenario 2 Original -->
+      <a-entity 
+        id="escenario2"
+        gltf-model="escena2/escenario2.gltf" 
+        scale="1 1 1"  
+        position="0 0 0" 
+        rotation="0 0 0"
+        visible="false">
+      </a-entity>
+
+      <!-- Escenario 3 Original -->
+      <a-entity 
+        id="escenario3"
+        gltf-model="escena3/escenario3.gltf" 
+        scale="1 1 1"  
+        position="0 0 0" 
+        rotation="0 0 0"
+        visible="false">
+      </a-entity>
+
+      <!-- Luces Target 0 -->
+      <a-entity light="type: ambient; color: #FFF; intensity: 1.0;"></a-entity>
+      <a-entity light="type: directional; color: #FFF; intensity: 1.5;" position="2 5 3"></a-entity>
+    </a-entity>
+
+    <!-- ============== TARGET 1 - Escenas Nuevas (otromind) ============== -->
+    <a-entity mindar-image-target="targetIndex: 1">
+      <!-- Nueva Escenario 1 -->
+      <a-entity 
+        id="nuevo-escenario1"
+        gltf-model="otromind/escena1/escena1.gltf" 
+        scale="1 1 1"  
+        position="0 0 0" 
+        rotation="180 90 180"
+        visible="true">
+      </a-entity>
+
+      <!-- Nueva Escenario 2 -->
+      <a-entity 
+        id="nuevo-escenario2"
+        gltf-model="otromind/escena2/escena2.gltf" 
+        scale="1 1 1"  
+        position="0 0 0" 
+        rotation="0 0 0"
+        visible="false">
+      </a-entity>
+
+      <!-- Nueva Escenario 3 -->
+      <a-entity 
+        id="nuevo-escenario3"
+        gltf-model="otromind/escena3/escena3.gltf" 
+        scale="1 1 1"  
+        position="0 0 0" 
+        rotation="0 0 0"
+        visible="false">
+      </a-entity>
+
+      <!-- Luces Target 1 -->
+      <a-entity light="type: ambient; color: #FFF; intensity: 1.0;"></a-entity>
+      <a-entity light="type: directional; color: #FFF; intensity: 1.5;" position="2 5 3"></a-entity>
+    </a-entity>
+
+      <!-- 💧 2. Agua, Sal, Chocolate -->
+      <a-entity mindar-image-target="targetIndex: 2">
+        <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+        <a-text value="AGUA Y SAL: para purificar el alma en ascencion."
+                color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+
+       </a-text>
+    </a-entity>
+
+      <!-- 🌸 3. Incienso y Flores -->
+<a-entity mindar-image-target="targetIndex: 3">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="INCIENSO: el aroma que guia a las almas al altar."
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+
+<!-- 🍃 4. Flores tradicionales -->
+<a-entity mindar-image-target="targetIndex: 4">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="FLORES DE TEMPORADA Y HOJAS DE PLATANO/XPUJUC: tradicion y aroma."
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+
+<!-- 📸 5. Fotografía -->
+<a-entity mindar-image-target="targetIndex: 5">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="FOTOGRAFIA: el recuerdo del ser querido que regresa."
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+
+<!-- 🕯️ 6. Velas -->
+<a-entity mindar-image-target="targetIndex: 6">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="VELAS DE COLORES: la luz que ilumina el camino y da alegria a las almas infantes."
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+
+<!-- 🍗 7. Mucbipollo -->
+<a-entity mindar-image-target="targetIndex: 7">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="MUCBIPOLLO: Platillo principal del Hanal Pixan, ofrenda ancestral."
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+
+<!-- 🌽 8. Pib -->
+<a-entity mindar-image-target="targetIndex: 8">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="Pib: pan enterrado, símbolo del retorno y la tierra."
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+
+<!-- 🍴 9. Pibipollo -->
+<a-entity mindar-image-target="targetIndex: 9">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="Pibipollo: tamal ritual para los difuntos y vivos."
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+
+<!-- 🌽 10. Elote y atole nuevo -->
+<a-entity mindar-image-target="targetIndex: 10">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="ATOLE Y ELOTE: la cosecha ofrecida a las almas."
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+
+<!-- 🍮 11. Dulce de pepita -->
+<a-entity mindar-image-target="targetIndex: 11">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="DULCE DE PEPITA: sabor ancestral del sureste mexicano."
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+
+<!-- 🍓 12. Frutas de temporada -->
+<a-entity mindar-image-target="targetIndex: 12">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="FRUTAS FRESCAS: simbolo de vida y abundancia."
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+
+<!-- 🍰 13. Dulce de calabaza -->
+<a-entity mindar-image-target="targetIndex: 13">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="DULCE DE CALABAZA: regalo de la tierra al espiritu."
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+
+<!-- ☕ 14. Atole -->
+<a-entity mindar-image-target="targetIndex: 14">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="ATOLE: bebida calida que sacia el apetito en el regreso de las almas."
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+
+<!-- 🌾 15. Xtabetún -->
+<a-entity mindar-image-target="targetIndex: 15">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="XTABENTUN: licor sagrado elaborado con miel y flores."
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+
+<!-- 🍲 16. Frijol con puerco -->
+<a-entity mindar-image-target="targetIndex: 16">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="FRIJOL CON PUERCO: comida de los lunes, ofrenda de hogar."
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+
+<!-- ⚫ 17. Relleno negro -->
+<a-entity mindar-image-target="targetIndex: 17">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="RELLENO NEGRO: platillo festivo de herencia maya."
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+
+<!-- 🍖 18. Sacol -->
+<a-entity mindar-image-target="targetIndex: 18">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="SACOL: masa cocida, ofrenda sencilla y sagrada."
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+
+<!-- 🍬 19. Dulces tradicionales -->
+<a-entity mindar-image-target="targetIndex: 19">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="DULCE DE MAZAPAN Y COCO: Hecha de manera artesanal, una alegria para los espiritus."
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+
+<!-- 🕊️ 20. Elemento final -->
+<a-entity mindar-image-target="targetIndex: 20">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="VELAS BLANCAS: despedida luminosa de las almas visitantes."
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+<!-- 🕊️ 20. Elemento final -->
+<a-entity mindar-image-target="targetIndex: 21">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="CRUZ VERDE: Hecha de madera del arbol sagrado maya" 
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+
+<a-entity mindar-image-target="targetIndex: 22">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="PAN DE MUERTO yucateco: Tradicion de las fechas de recuerdo "
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+<a-entity mindar-image-target="targetIndex: 23">
+  <a-image src="./assets/simbolos/new_fondo.png" position="1 0.5 0" scale="1.3 2 2"></a-image>
+  <a-text value="PAN DE MUERTO yucateco: Tradicion de las fechas de recuerdo "
+          color="white" align="center" position="1 0.5 0" width="0.5" scale="1.5 1.5 1.5" wrap-count="15" font="mozillavr">
+  </a-text>
+</a-entity>
+
+  </a-scene>
+
+  <script>
+    const sceneEl = document.querySelector('a-scene');
+    
+    // ============== VARIABLES TARGET 0 (Original) ==============
+    const escenario1 = document.querySelector('#escenario1');
+    const escenario2 = document.querySelector('#escenario2');
+    const escenario3 = document.querySelector('#escenario3');
+    let mixersEscenario1 = [];
+    let mixersEscenario2 = [];
+    let mixersEscenario3 = [];
+    let modelosListos = { escenario1: false, escenario2: false, escenario3: false };
+    let escenarioActual = 1;
+
+    // ============== VARIABLES TARGET 1 (Nuevo) ==============
+    const nuevoEscenario1 = document.querySelector('#nuevo-escenario1');
+    const nuevoEscenario2 = document.querySelector('#nuevo-escenario2');
+    const nuevoEscenario3 = document.querySelector('#nuevo-escenario3');
+    let mixersNuevoEscenario1 = [];
+    let mixersNuevoEscenario2 = [];
+    let mixersNuevoEscenario3 = [];
+    let modelosListosNuevos = { escenario1: false, escenario2: false, escenario3: false };
+    let nuevoEscenarioActual = 1;
+
+    // CONFIGURACIÓN DE OPACIDAD
+    const OPACIDAD_FANTASMA = 0.5;
+
+    // ============== FUNCIÓN PARA APLICAR TRANSPARENCIA ==============
+    function aplicarOpacidad(entidad, opacidad) {
+      const model = entidad.getObject3D('mesh');
+      if (!model) return;
+
+      model.traverse((node) => {
+        if (node.isMesh) {
+          if (Array.isArray(node.material)) {
+            node.material.forEach(mat => {
+              mat.transparent = true;
+              mat.opacity = opacidad;
+              mat.depthWrite = false;
+            });
+          } else if (node.material) {
+            node.material.transparent = true;
+            node.material.opacity = opacidad;
+            node.material.depthWrite = false;
+          }
+        }
+      });
+    }
+
+    // ============== INICIALIZACIÓN ==============
+    sceneEl.addEventListener('loaded', () => {
+      // ========== TARGET 0 - Escenas Originales ==========
+      escenario1.addEventListener('model-loaded', () => {
+        setTimeout(() => {
+          const gltfComponent = escenario1.components['gltf-model'];
+          const model = gltfComponent.model;
+          aplicarOpacidad(escenario1, OPACIDAD_FANTASMA);
+          iniciarAnimacionesEscenario1(model);
+          modelosListos.escenario1 = true;
+        }, 1000);
+      });
+
+      escenario2.addEventListener('model-loaded', () => {
+        setTimeout(() => {
+          const gltfComponent = escenario2.components['gltf-model'];
+          const model = gltfComponent.model;
+          aplicarOpacidad(escenario2, OPACIDAD_FANTASMA);
+          prepararAnimacionesEscenario2(model);
+          modelosListos.escenario2 = true;
+        }, 1000);
+      });
+
+      escenario3.addEventListener('model-loaded', () => {
+        setTimeout(() => {
+          const gltfComponent = escenario3.components['gltf-model'];
+          const model = gltfComponent.model;
+          aplicarOpacidad(escenario3, OPACIDAD_FANTASMA);
+          prepararAnimacionesEscenario3(model);
+          modelosListos.escenario3 = true;
+        }, 1000);
+      });
+
+      // ========== TARGET 1 - Nuevas Escenas ==========
+      nuevoEscenario1.addEventListener('model-loaded', () => {
+        setTimeout(() => {
+          const gltfComponent = nuevoEscenario1.components['gltf-model'];
+          const model = gltfComponent.model;
+          console.log("Nuevo Escenario 1 - Animaciones disponibles:", model.animations.map(a => a.name));
+          aplicarOpacidad(nuevoEscenario1, OPACIDAD_FANTASMA);
+          iniciarAnimacionesNuevoEscenario1(model);
+          modelosListosNuevos.escenario1 = true;
+        }, 1000);
+      });
+
+      nuevoEscenario2.addEventListener('model-loaded', () => {
+        setTimeout(() => {
+          const gltfComponent = nuevoEscenario2.components['gltf-model'];
+          const model = gltfComponent.model;
+          console.log("Nuevo Escenario 2 - Animaciones disponibles:", model.animations.map(a => a.name));
+          aplicarOpacidad(nuevoEscenario2, OPACIDAD_FANTASMA);
+          prepararAnimacionesNuevoEscenario2(model);
+          modelosListosNuevos.escenario2 = true;
+        }, 1000);
+      });
+
+      nuevoEscenario3.addEventListener('model-loaded', () => {
+        setTimeout(() => {
+          const gltfComponent = nuevoEscenario3.components['gltf-model'];
+          const model = gltfComponent.model;
+          console.log("Nuevo Escenario 3 - Animaciones disponibles:", model.animations.map(a => a.name));
+          aplicarOpacidad(nuevoEscenario3, OPACIDAD_FANTASMA);
+          prepararAnimacionesNuevoEscenario3(model);
+          modelosListosNuevos.escenario3 = true;
+        }, 1000);
+      });
+
+      // Iniciar cambios de escenarios para ambos targets
+      setTimeout(() => {
+        cambiarEscenarios();
+      }, 15000);
+
+      setTimeout(() => {
+        cambiarNuevosEscenarios();
+      }, 15000);
+    });
+
+    // ============== ANIMACIONES TARGET 0 (Original) ==============
+    function iniciarAnimacionesEscenario1(model) {
+      const configuracionAnimaciones = {
+        'Armature': 'rezar',      
+        'Armature1': 'jugar',     
+        'Armature2': 'mirar',     
+        'Armature3': 'caminando'  
+      };
+      
+      const armatures = [];
+      model.traverse((node) => {
+        if (node.name.includes('Armature') && node.type === 'Object3D') {
+          armatures.push(node);
+        }
+      });
+
+      armatures.forEach((armature) => {
+        const nombreAnimacion = configuracionAnimaciones[armature.name];
+        if (!nombreAnimacion) return;
+        const clip = model.animations.find(anim => anim.name === nombreAnimacion);
+        if (!clip) return;
+
+        const mixer = new THREE.AnimationMixer(armature);
+        mixersEscenario1.push(mixer);
+        const action = mixer.clipAction(clip, armature);
+        action.setEffectiveTimeScale(1.0);
+        action.setEffectiveWeight(1.0);
+        action.setLoop(THREE.LoopRepeat, Infinity);
+        action.play();
+      });
+
+      const clock = new THREE.Clock();
+      function updateMixersEscenario1() {
+        const delta = clock.getDelta();
+        mixersEscenario1.forEach(mixer => {
+          if (mixer) mixer.update(delta);
+        });
+        requestAnimationFrame(updateMixersEscenario1);
+      }
+      updateMixersEscenario1();
+    }
+
+    function prepararAnimacionesEscenario2(model) {
+      const configuracionAnimaciones = {
+        'Armature': 'corriendo1',      
+        'Armature1': 'corriendo2',     
+        'Armature2': 'feliz',     
+        'Armature3': 'feliz2'  
+      };
+      
+      const armatures = [];
+      model.traverse((node) => {
+        if (node.name.includes('Armature') && node.type === 'Object3D') {
+          armatures.push(node);
+        }
+      });
+
+      armatures.forEach((armature) => {
+        const nombreAnimacion = configuracionAnimaciones[armature.name];
+        if (!nombreAnimacion) return;
+        const clip = model.animations.find(anim => anim.name === nombreAnimacion);
+        if (!clip) return;
+
+        const mixer = new THREE.AnimationMixer(armature);
+        mixersEscenario2.push(mixer);
+        const action = mixer.clipAction(clip, armature);
+        action.setEffectiveTimeScale(1.0);
+        action.setEffectiveWeight(1.0);
+        action.setLoop(THREE.LoopRepeat, Infinity);
+        action.paused = true;
+        action.play();
+      });
+    }
+
+    function prepararAnimacionesEscenario3(model) {
+      const configuracionAnimaciones = {
+        'Armature': 'adios2',      
+        'Armature1': 'adios'
+      };
+      
+      const armatures = [];
+      model.traverse((node) => {
+        if (node.name.includes('Armature') && node.type === 'Object3D') {
+          armatures.push(node);
+        }
+      });
+
+      armatures.forEach((armature) => {
+        const nombreAnimacion = configuracionAnimaciones[armature.name];
+        if (!nombreAnimacion) return;
+        const clip = model.animations.find(anim => anim.name === nombreAnimacion);
+        if (!clip) return;
+
+        const mixer = new THREE.AnimationMixer(armature);
+        mixersEscenario3.push(mixer);
+        const action = mixer.clipAction(clip, armature);
+        action.setEffectiveTimeScale(1.0);
+        action.setEffectiveWeight(1.0);
+        action.setLoop(THREE.LoopRepeat, Infinity);
+        action.paused = true;
+        action.play();
+      });
+    }
+
+    function iniciarAnimacionesEscenario2() {
+      mixersEscenario2.forEach(mixer => {
+        mixer._actions.forEach(action => {
+          action.paused = false;
+        });
+      });
+
+      const clock = new THREE.Clock();
+      function updateMixersEscenario2() {
+        const delta = clock.getDelta();
+        mixersEscenario2.forEach(mixer => {
+          if (mixer) mixer.update(delta);
+        });
+        requestAnimationFrame(updateMixersEscenario2);
+      }
+      updateMixersEscenario2();
+    }
+
+    function iniciarAnimacionesEscenario3() {
+      mixersEscenario3.forEach(mixer => {
+        mixer._actions.forEach(action => {
+          action.paused = false;
+        });
+      });
+
+      const clock = new THREE.Clock();
+      function updateMixersEscenario3() {
+        const delta = clock.getDelta();
+        mixersEscenario3.forEach(mixer => {
+          if (mixer) mixer.update(delta);
+        });
+        requestAnimationFrame(updateMixersEscenario3);
+      }
+      updateMixersEscenario3();
+    }
+
+    function cambiarEscenarios() {
+      escenario1.setAttribute('visible', false);
+      escenario2.setAttribute('visible', false);
+      escenario3.setAttribute('visible', false);
+
+      escenarioActual++;
+      if (escenarioActual > 3) {
+        escenarioActual = 1;
+      }
+
+      if (escenarioActual === 1) {
+        escenario1.setAttribute('visible', true);
+      } else if (escenarioActual === 2) {
+        escenario2.setAttribute('visible', true);
+        if (modelosListos.escenario2 && mixersEscenario2.length > 0) {
+          iniciarAnimacionesEscenario2();
+        }
+      } else if (escenarioActual === 3) {
+        escenario3.setAttribute('visible', true);
+        if (modelosListos.escenario3 && mixersEscenario3.length > 0) {
+          iniciarAnimacionesEscenario3();
+        }
+      }
+
+      setTimeout(() => {
+        cambiarEscenarios();
+      }, 15000);
+    }
+
+    // ============== ANIMACIONES TARGET 1 (Nuevo - otromind) ==============
+    function iniciarAnimacionesNuevoEscenario1(model) {
+      console.log("Nuevo Escenario 1 - Todas las animaciones:", model.animations.map(a => a.name));
+      
+      // Reproducir TODAS las animaciones del modelo
+      model.animations.forEach((clip) => {
+        const mixer = new THREE.AnimationMixer(model);
+        mixersNuevoEscenario1.push(mixer);
+        const action = mixer.clipAction(clip);
+        action.setEffectiveTimeScale(1.0);
+        action.setEffectiveWeight(1.0);
+        action.setLoop(THREE.LoopRepeat, Infinity);
+        action.play();
+        console.log(`Animación ${clip.name} iniciada`);
+      });
+
+      const clock = new THREE.Clock();
+      function updateMixers() {
+        const delta = clock.getDelta();
+        mixersNuevoEscenario1.forEach(mixer => {
+          if (mixer) mixer.update(delta);
+        });
+        requestAnimationFrame(updateMixers);
+      }
+      updateMixers();
+    }
+
+    function prepararAnimacionesNuevoEscenario2(model) {
+      console.log("Nuevo Escenario 2 - Todas las animaciones:", model.animations.map(a => a.name));
+      
+      // Reproducir TODAS las animaciones del modelo
+      model.animations.forEach((clip) => {
+        const mixer = new THREE.AnimationMixer(model);
+        mixersNuevoEscenario2.push(mixer);
+        const action = mixer.clipAction(clip);
+        action.setEffectiveTimeScale(1.0);
+        action.setEffectiveWeight(1.0);
+        action.setLoop(THREE.LoopRepeat, Infinity);
+        action.paused = true;
+        action.play();
+        console.log(`Animación ${clip.name} preparada`);
+      });
+    }
+
+    // Variable para controlar qué modelo está visible en escena 3
+    let modeloVisibleEscena3 = 1;
+    let intervaloAlternarModelos = null;
+
+    function prepararAnimacionesNuevoEscenario3(model) {
+      console.log("Nuevo Escenario 3 - Todas las animaciones:", model.animations.map(a => a.name));
+      
+      // Reproducir TODAS las animaciones del modelo
+      model.animations.forEach((clip) => {
+        const mixer = new THREE.AnimationMixer(model);
+        mixersNuevoEscenario3.push(mixer);
+        const action = mixer.clipAction(clip);
+        action.setEffectiveTimeScale(1.0);
+        action.setEffectiveWeight(1.0);
+        action.setLoop(THREE.LoopRepeat, Infinity);
+        action.paused = true;
+        action.play();
+        console.log(`Animación ${clip.name} preparada`);
+      });
+    }
+
+    function iniciarAnimacionesNuevoEscenario2() {
+      mixersNuevoEscenario2.forEach(mixer => {
+        mixer._actions.forEach(action => {
+          action.paused = false;
+        });
+      });
+
+      const clock = new THREE.Clock();
+      function updateMixers() {
+        const delta = clock.getDelta();
+        mixersNuevoEscenario2.forEach(mixer => {
+          if (mixer) mixer.update(delta);
+        });
+        requestAnimationFrame(updateMixers);
+      }
+      updateMixers();
+    }
+
+    function iniciarAnimacionesNuevoEscenario3() {
+      mixersNuevoEscenario3.forEach(mixer => {
+        mixer._actions.forEach(action => {
+          action.paused = false;
+        });
+      });
+
+      const clock = new THREE.Clock();
+      function updateMixers() {
+        const delta = clock.getDelta();
+        mixersNuevoEscenario3.forEach(mixer => {
+          if (mixer) mixer.update(delta);
+        });
+        requestAnimationFrame(updateMixers);
+      }
+      updateMixers();
+
+      // Iniciar alternancia de modelos en escena 3
+      alternarModelosEscena3();
+    }
+
+    function alternarModelosEscena3() {
+      const model = nuevoEscenario3.getObject3D('mesh');
+      if (!model) return;
+
+      // Buscar los dos armatures (modelos)
+      const armatures = [];
+      model.traverse((node) => {
+        if (node.name.includes('Armature') && node.type === 'Object3D') {
+          armatures.push(node);
+        }
+      });
+
+      if (armatures.length < 2) {
+        console.log("No se encontraron 2 armatures para alternar");
+        return;
+      }
+
+      console.log("Armatures encontrados para alternar:", armatures.map(a => a.name));
+
+      // Función para mostrar/ocultar modelos
+      function toggleModelos() {
+        if (modeloVisibleEscena3 === 1) {
+          // Mostrar modelo 1, ocultar modelo 2
+          armatures[0].visible = true;
+          armatures[1].visible = false;
+          modeloVisibleEscena3 = 2;
+          console.log("Mostrando", armatures[0].name);
+        } else {
+          // Mostrar modelo 2, ocultar modelo 1
+          armatures[0].visible = false;
+          armatures[1].visible = true;
+          modeloVisibleEscena3 = 1;
+          console.log("Mostrando", armatures[1].name);
+        }
+      }
+
+      // Mostrar solo el primero al inicio
+      armatures[0].visible = true;
+      armatures[1].visible = false;
+
+      // Alternar cada 5 segundos
+      intervaloAlternarModelos = setInterval(toggleModelos, 5000);
+    }
+
+    function detenerAlternanciaEscena3() {
+      if (intervaloAlternarModelos) {
+        clearInterval(intervaloAlternarModelos);
+        intervaloAlternarModelos = null;
+      }
+    }
+
+    function cambiarNuevosEscenarios() {
+      nuevoEscenario1.setAttribute('visible', false);
+      nuevoEscenario2.setAttribute('visible', false);
+      nuevoEscenario3.setAttribute('visible', false);
+
+      // Detener alternancia si se sale de escena 3
+      if (nuevoEscenarioActual === 3) {
+        detenerAlternanciaEscena3();
+      }
+
+      nuevoEscenarioActual++;
+      if (nuevoEscenarioActual > 3) {
+        nuevoEscenarioActual = 1;
+      }
+
+      if (nuevoEscenarioActual === 1) {
+        nuevoEscenario1.setAttribute('visible', true);
+      } else if (nuevoEscenarioActual === 2) {
+        nuevoEscenario2.setAttribute('visible', true);
+        if (modelosListosNuevos.escenario2 && mixersNuevoEscenario2.length > 0) {
+          iniciarAnimacionesNuevoEscenario2();
+        }
+      } else if (nuevoEscenarioActual === 3) {
+        nuevoEscenario3.setAttribute('visible', true);
+        if (modelosListosNuevos.escenario3 && mixersNuevoEscenario3.length > 0) {
+          iniciarAnimacionesNuevoEscenario3();
+        }
+      }
+
+      setTimeout(() => {
+        cambiarNuevosEscenarios();
+      }, 15000);
+    }
+  </script>
+</body>
+</html>
